@@ -18,6 +18,7 @@ import {
   SKILL_OPTIONS,
 } from "@/data/careersData";
 import Eyebrow from "@/components/Eyebrow";
+import AuthGateModal from "@/components/AuthGateModal";
 
 const EDUCATION_LEVELS = [
   "High School Student",
@@ -28,11 +29,12 @@ const EDUCATION_LEVELS = [
 ];
 
 export default function ProfilePage() {
-  const { profile, setProfile, resumeAnalysis, setResumeAnalysis } = useApp();
+  const { profile, setProfile, resumeAnalysis, setResumeAnalysis, user } = useApp();
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisError, setAnalysisError] = useState("");
   const [savedNotice, setSavedNotice] = useState(false);
   const [fileName, setFileName] = useState("");
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   const toggleMulti = (field, value) => {
     const current = profile[field] || [];
@@ -52,20 +54,32 @@ export default function ProfilePage() {
       if (file.type === "text/plain" || file.name.endsWith(".txt") || file.name.endsWith(".md")) {
         const text = await file.text();
         setProfile({ ...profile, resumeText: text });
-      } else {
-        // Extract printable ASCII/UTF-8 runs from PDF or binary CV files safely in-browser
+      } else if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+        // Lightweight client-side extraction for uncompressed PDF text operators only;
+        // never dump raw PDF binary (%PDF-1.4, endobj, etc.) into the textarea.
         const buffer = await file.arrayBuffer();
-        const decoder = new TextDecoder("utf-8", { fatal: false });
-        const raw = decoder.decode(buffer);
-        const cleaned = raw
-          .replace(/[^\x20-\x7E\n\r]/g, " ")
+        const raw = new TextDecoder("latin1").decode(buffer);
+        const matches = [...raw.matchAll(/\(([A-Za-z0-9 ,.;:!?'"\/+\-@&#%()]{3,})\)\s*Tj/g)];
+        const extracted = matches
+          .map((m) => m[1])
+          .join(" ")
           .replace(/\s{2,}/g, " ")
           .trim();
-        const excerpt =
-          cleaned.length > 80
-            ? cleaned.slice(0, 4500)
-            : `Uploaded CV file: ${file.name}. Paste your resume text below for the most accurate analysis.`;
-        setProfile({ ...profile, resumeText: excerpt });
+
+        const looksReadable =
+          extracted.length >= 60 &&
+          !/%PDF|endobj|xref|stream/i.test(extracted) &&
+          (extracted.match(/[A-Za-z]/g) || []).length / extracted.length > 0.55;
+
+        if (looksReadable) {
+          setProfile({ ...profile, resumeText: extracted.slice(0, 5000) });
+        } else {
+          setAnalysisError(
+            `Selected "${file.name}". Compressed or scanned PDFs cannot be parsed in-browser—please paste your resume text below or upload a .txt file.`
+          );
+        }
+      } else {
+        setAnalysisError("Unsupported file format. Please upload a .txt/.md file or paste your resume text below.");
       }
     } catch {
       setAnalysisError("Could not read file automatically. Please paste your CV text below.");
@@ -74,8 +88,12 @@ export default function ProfilePage() {
 
   const handleAnalyzeResume = async () => {
     setAnalysisError("");
+    if (!user) {
+      setShowAuthModal(true);
+      return;
+    }
     if (!profile.resumeText || profile.resumeText.trim().length < 20) {
-      setAnalysisError("Please upload a TXT/PDF resume or paste at least a short CV summary.");
+      setAnalysisError("Please upload a TXT resume or paste at least a short CV summary.");
       return;
     }
 
@@ -148,7 +166,7 @@ export default function ProfilePage() {
                 type="text"
                 value={profile.name || ""}
                 onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                placeholder="e.g. Samia Zahid"
+                placeholder="e.g. Alex Morgan"
                 className="w-full px-4 py-3 rounded-2xl bg-[#F8F6EE] text-[#2E3A2F] placeholder:text-[#2E3A2F]/40 focus:outline-none focus:ring-2 focus:ring-[#6B7F66]"
               />
             </div>
@@ -397,6 +415,14 @@ export default function ProfilePage() {
           )}
         </div>
       </div>
+
+      <AuthGateModal
+        open={showAuthModal}
+        onClose={() => setShowAuthModal(false)}
+        title="Sign in to analyze your CV"
+        description="Create a free Wayfinder account or log in to run AI Resume Analysis and save your personalized feedback."
+        redirectTo="/profile"
+      />
     </div>
   );
 }

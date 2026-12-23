@@ -15,7 +15,9 @@ import {
   Map,
   Bookmark,
   SlidersHorizontal,
+  LogOut,
 } from "lucide-react";
+import { useApp } from "@/context/AppContext";
 
 const WORKSPACE_LINKS = [
   { href: "/profile", label: "Profile", icon: User },
@@ -30,6 +32,8 @@ const WORKSPACE_LINKS = [
 export default function AppShell({ children }) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, logout } = useApp();
+  const firstName = user?.name ? user.name.split(" ")[0] : "";
 
   const isLanding = pathname === "/";
 
@@ -77,6 +81,30 @@ export default function AppShell({ children }) {
                 );
               })}
             </nav>
+
+            <div className="hidden lg:flex items-center gap-2 shrink-0">
+              {user ? (
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D9C9B2] text-[#2E3A2F] text-xs font-medium">
+                  <span>{firstName}</span>
+                  <button
+                    type="button"
+                    onClick={logout}
+                    aria-label="Log out"
+                    title="Log out"
+                    className="p-1 rounded-full hover:bg-[#2E3A2F]/10 transition-colors"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ) : (
+                <Link
+                  href={`/login?redirect=${encodeURIComponent(pathname || "/profile")}`}
+                  className="px-4 py-2 rounded-full bg-[#D9C9B2] text-[#2E3A2F] text-xs font-medium hover:bg-[#D9C9B2]/80 transition-colors"
+                >
+                  Log In
+                </Link>
+              )}
+            </div>
 
             <button
               type="button"

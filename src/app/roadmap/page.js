@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { Check, Send, Sparkles, BookOpen } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import Eyebrow from "@/components/Eyebrow";
+import AuthGateModal from "@/components/AuthGateModal";
 
 const STAGES = [
   { key: "foundations", label: "01. Foundations", badge: "bg-[#D9C9B2] text-[#2E3A2F]" },
@@ -24,7 +25,9 @@ export default function RoadmapPage() {
     roadmapProgress,
     toggleRoadmapItem,
     profile,
+    user,
   } = useApp();
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   const activeCareer = useMemo(
     () => careers.find((c) => c.id === selectedCareerId) || careers[0],
@@ -55,6 +58,11 @@ export default function RoadmapPage() {
     e.preventDefault();
     const trimmed = input.trim();
     if (!trimmed || sending) return;
+
+    if (!user) {
+      setShowAuthModal(true);
+      return;
+    }
 
     const userMsg = { role: "user", content: trimmed };
     const nextHistory = [...messages, userMsg];
@@ -296,6 +304,14 @@ export default function RoadmapPage() {
           </form>
         </div>
       </div>
+
+      <AuthGateModal
+        open={showAuthModal}
+        onClose={() => setShowAuthModal(false)}
+        title="Sign in to chat with Wayfinder AI"
+        description="Create a free account or log in to ask the AI Career Advisor about projects, skills, and internship prep."
+        redirectTo="/roadmap"
+      />
     </div>
   );
 }

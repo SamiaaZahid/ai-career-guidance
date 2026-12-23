@@ -11,8 +11,10 @@ import {
   Sparkles,
   BookOpen,
   ShieldCheck,
+  LogOut,
 } from "lucide-react";
 import Eyebrow from "@/components/Eyebrow";
+import { useApp } from "@/context/AppContext";
 
 const HOW_IT_WORKS = [
   {
@@ -81,11 +83,14 @@ const FEATURES = [
 ];
 
 export default function LandingPage() {
+  const { user, logout } = useApp();
+  const firstName = user?.name ? user.name.split(" ")[0] : "";
+
   return (
     <div className="min-h-screen bg-[#F8F6EE] text-[#2E3A2F] flex flex-col">
       {/* Minimalist Top Navbar */}
-      <header className="max-w-7xl w-full mx-auto px-5 sm:px-8 h-24 flex items-center justify-between gap-6">
-        <Link href="/" className="flex items-center gap-2.5">
+      <header className="max-w-7xl w-full mx-auto px-5 sm:px-8 h-24 flex items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-2.5 shrink-0">
           <span className="w-9 h-9 rounded-2xl bg-[#2E3A2F] text-[#F8F6EE] flex items-center justify-center">
             <Compass className="w-4 h-4" />
           </span>
@@ -94,7 +99,7 @@ export default function LandingPage() {
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#2E3A2F]/80">
+        <nav className="hidden lg:flex items-center gap-8 text-sm font-medium text-[#2E3A2F]/80">
           <a href="#how-it-works" className="hover:text-[#2E3A2F] transition-colors">
             How it works
           </a>
@@ -106,13 +111,39 @@ export default function LandingPage() {
           </Link>
         </nav>
 
-        <Link
-          href="/assessment"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2E3A2F] text-[#F8F6EE] text-sm font-medium hover:bg-[#2E3A2F]/90 transition-colors"
-        >
-          <span>Start Assessment</span>
-          <ArrowRight className="w-4 h-4" />
-        </Link>
+        <div className="flex items-center gap-2.5 shrink-0">
+          {user ? (
+            <div className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D9C9B2] text-[#2E3A2F] text-sm font-medium">
+              <Link href="/profile" className="hover:underline">
+                Hi, {firstName}
+              </Link>
+              <button
+                type="button"
+                onClick={logout}
+                aria-label="Log out"
+                title="Log out"
+                className="p-1 rounded-full hover:bg-[#2E3A2F]/10 transition-colors"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              className="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-[#D9C9B2] text-[#2E3A2F] text-sm font-medium hover:bg-[#D9C9B2]/80 transition-colors"
+            >
+              Log In / Sign Up
+            </Link>
+          )}
+
+          <Link
+            href="/assessment"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2E3A2F] text-[#F8F6EE] text-sm font-medium hover:bg-[#2E3A2F]/90 transition-colors"
+          >
+            <span>Start Assessment</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
       </header>
 
       {/* Editorial Hero */}

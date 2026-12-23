@@ -40,6 +40,8 @@ const STORAGE_KEYS = {
   scholarships: "wayfinder_scholarships_v1",
   feedback: "wayfinder_feedback_v1",
   resumeAnalysis: "wayfinder_resume_analysis_v1",
+  user: "wayfinder_user_v1",
+  accounts: "wayfinder_accounts_v1",
 };
 
 function readStorage(key, fallback) {
@@ -64,6 +66,8 @@ export function AppProvider({ children }) {
   const [scholarships, setScholarships] = useState(DEFAULT_SCHOLARSHIPS);
   const [feedbackList, setFeedbackList] = useState([]);
   const [resumeAnalysis, setResumeAnalysis] = useState(null);
+  const [user, setUser] = useState(null);
+  const [accounts, setAccounts] = useState([]);
 
   useEffect(() => {
     setProfile(readStorage(STORAGE_KEYS.profile, DEFAULT_PROFILE));
@@ -76,6 +80,8 @@ export function AppProvider({ children }) {
     setScholarships(readStorage(STORAGE_KEYS.scholarships, DEFAULT_SCHOLARSHIPS));
     setFeedbackList(readStorage(STORAGE_KEYS.feedback, []));
     setResumeAnalysis(readStorage(STORAGE_KEYS.resumeAnalysis, null));
+    setUser(readStorage(STORAGE_KEYS.user, null));
+    setAccounts(readStorage(STORAGE_KEYS.accounts, []));
     setHydrated(true);
   }, []);
 
@@ -128,6 +134,57 @@ export function AppProvider({ children }) {
     if (!hydrated) return;
     localStorage.setItem(STORAGE_KEYS.resumeAnalysis, JSON.stringify(resumeAnalysis));
   }, [resumeAnalysis, hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    if (user) {
+      localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(user));
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.user);
+    }
+  }, [user, hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    localStorage.setItem(STORAGE_KEYS.accounts, JSON.stringify(accounts));
+  }, [accounts, hydrated]);
+
+  const signup = ({ name, email, password }) => {
+    const cleanEmail = email.trim().toLowerCase();
+    const cleanName = name.trim();
+    if (accounts.some((a) => a.email === cleanEmail)) {
+      return { ok: false, error: "An account with this email already exists. Please log in." };
+    }
+    const newAccount = { name: cleanName, email: cleanEmail, password };
+    setAccounts((prev) => [...prev, newAccount]);
+    const sessionUser = { name: cleanName, email: cleanEmail };
+    setUser(sessionUser);
+    if (!profile.name) {
+      setProfile((prev) => ({ ...prev, name: cleanName }));
+    }
+    return { ok: true, user: sessionUser };
+  };
+
+  const login = ({ email, password }) => {
+    const cleanEmail = email.trim().toLowerCase();
+    const match = accounts.find((a) => a.email === cleanEmail);
+    if (!match) {
+      return { ok: false, error: "No account found for that email. Please sign up first." };
+    }
+    if (match.password !== password) {
+      return { ok: false, error: "Incorrect password. Please try again." };
+    }
+    const sessionUser = { name: match.name, email: match.email };
+    setUser(sessionUser);
+    if (!profile.name) {
+      setProfile((prev) => ({ ...prev, name: match.name }));
+    }
+    return { ok: true, user: sessionUser };
+  };
+
+  const logout = () => {
+    setUser(null);
+  };
 
   const toggleSaveCareer = (careerId) => {
     setSavedCareers((prev) =>
@@ -229,6 +286,10 @@ export function AppProvider({ children }) {
         addFeedback,
         resumeAnalysis,
         setResumeAnalysis,
+        user,
+        signup,
+        login,
+        logout,
       }}
     >
       {children}
