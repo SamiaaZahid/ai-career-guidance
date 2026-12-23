@@ -1,0 +1,1161 @@
+export const CATEGORIES = [
+  "All",
+  "AI & Data",
+  "Software",
+  "Robotics",
+  "Design",
+  "Healthcare",
+  "Business",
+  "Finance",
+];
+
+export const INTEREST_OPTIONS = [
+  "AI & Machine Learning",
+  "Software Systems",
+  "Robotics & Hardware",
+  "Visual & Product Design",
+  "Healthcare & Biotech",
+  "Business Strategy",
+  "Quantitative Finance",
+  "Data & Analytics",
+];
+
+export const SKILL_OPTIONS = [
+  "Python",
+  "JavaScript / TypeScript",
+  "Mathematics & Statistics",
+  "UI/UX & Figma",
+  "CAD & Embedded Systems",
+  "SQL & Data Modeling",
+  "System Architecture",
+  "Communication & Strategy",
+  "Biology & Clinical Research",
+  "Financial Modeling",
+];
+
+export const SUBJECT_OPTIONS = [
+  "Computer Science",
+  "Mathematics",
+  "Physics",
+  "Design & Visual Arts",
+  "Biology & Chemistry",
+  "Economics & Finance",
+  "Psychology & Cognitive Science",
+  "Engineering",
+];
+
+export const WORK_STYLE_OPTIONS = [
+  "Deep Focus & Research",
+  "Collaborative Product Teams",
+  "Hands-On Hardware & Lab",
+  "Fast-Paced Strategy",
+  "Creative Studio",
+];
+
+export const GOAL_OPTIONS = [
+  "Technical Mastery",
+  "High Social Impact",
+  "Creative Expression",
+  "High Earning Potential",
+  "Leadership & Ownership",
+  "Research & Discovery",
+];
+
+export const DEFAULT_CAREERS = [
+  {
+    id: "ai-ml-engineer",
+    title: "AI & Machine Learning Engineer",
+    category: "AI & Data",
+    tagline: "Design, train, and deploy intelligent models that power real-world products.",
+    salaryRange: "$125,000 – $210,000",
+    growthOutlook: "+26% (2024–2034)",
+    overview:
+      "AI & Machine Learning Engineers bridge research and production software. They curate training datasets, fine-tune foundation models, evaluate accuracy and latency, and build reliable inference pipelines.",
+    dailyTasks: [
+      "Design and evaluate machine learning pipelines and LLM workflows",
+      "Curate, clean, and benchmark structured and unstructured datasets",
+      "Optimize model inference latency, cost, and safety guardrails",
+      "Collaborate with product engineers to ship AI features to users",
+    ],
+    educationPathway: [
+      "B.S. in Computer Science, Data Science, or Applied Mathematics",
+      "Hands-on specialization in PyTorch, transformers, and evaluation harnesses",
+      "Portfolio of deployed ML/AI systems with measurable benchmarks",
+    ],
+    requiredSkills: [
+      { name: "Python", level: 92 },
+      { name: "Mathematics & Statistics", level: 85 },
+      { name: "System Architecture", level: 78 },
+      { name: "SQL & Data Modeling", level: 75 },
+      { name: "Communication & Strategy", level: 70 },
+    ],
+    profileVector: {
+      interests: ["AI & Machine Learning", "Data & Analytics", "Software Systems"],
+      skills: ["Python", "Mathematics & Statistics", "System Architecture", "SQL & Data Modeling"],
+      subjects: ["Computer Science", "Mathematics"],
+      workStyles: ["Deep Focus & Research", "Collaborative Product Teams"],
+      goals: ["Technical Mastery", "High Earning Potential", "Research & Discovery"],
+    },
+    roadmap: {
+      foundations: [
+        {
+          id: "aiml-f1",
+          title: "Linear Algebra, Probability & Calculus Refresh",
+          description: "Master matrix operations, gradients, and probability distributions used in ML.",
+          duration: "3 weeks",
+          resource: "3Blue1Brown + Khan Academy",
+        },
+        {
+          id: "aiml-f2",
+          title: "Python & NumPy / Pandas Fluency",
+          description: "Write clean vectorized data pipelines and exploratory notebooks.",
+          duration: "2 weeks",
+          resource: "Python Data Science Handbook",
+        },
+      ],
+      practice: [
+        {
+          id: "aiml-p1",
+          title: "Classical ML & PyTorch Fundamentals",
+          description: "Train regression, tree-based, and neural network models from scratch.",
+          duration: "4 weeks",
+          resource: "Fast.ai Practical Deep Learning",
+        },
+        {
+          id: "aiml-p2",
+          title: "LLM Prompting, RAG & Evaluation",
+          description: "Build retrieval-augmented generation pipelines with automated evals.",
+          duration: "3 weeks",
+          resource: "Google Gemini API Docs",
+        },
+      ],
+      projects: [
+        {
+          id: "aiml-pr1",
+          title: "End-to-End Document Intelligence App",
+          description: "Ship a full-stack semantic search and summarization tool with latency metrics.",
+          duration: "3 weeks",
+          resource: "GitHub Portfolio",
+        },
+      ],
+      certifications: [
+        {
+          id: "aiml-c1",
+          title: "TensorFlow / Google Cloud ML Engineer Track",
+          description: "Validate production deployment skills and apply for AI engineering internships.",
+          duration: "4 weeks",
+          resource: "Google Cloud Skills Boost",
+        },
+      ],
+    },
+  },
+  {
+    id: "data-scientist",
+    title: "Applied Data Scientist",
+    category: "AI & Data",
+    tagline: "Turn complex datasets into clear experiments, forecasts, and product decisions.",
+    salaryRange: "$110,000 – $175,000",
+    growthOutlook: "+21% (2024–2034)",
+    overview:
+      "Applied Data Scientists uncover patterns in behavioral, operational, and scientific data. They design A/B experiments, build predictive models, and communicate insights that steer company strategy.",
+    dailyTasks: [
+      "Formulate hypotheses and design statistically sound A/B experiments",
+      "Write complex SQL queries and Python notebooks to model user behavior",
+      "Build clear visual narratives for product and executive stakeholders",
+      "Monitor forecasting accuracy and data quality across pipelines",
+    ],
+    educationPathway: [
+      "B.S. or M.S. in Statistics, Economics, Computer Science, or Data Science",
+      "Strong fluency in SQL, Python/R, and causal inference",
+      "Case studies showing business or research impact from real datasets",
+    ],
+    requiredSkills: [
+      { name: "SQL & Data Modeling", level: 90 },
+      { name: "Mathematics & Statistics", level: 90 },
+      { name: "Python", level: 82 },
+      { name: "Communication & Strategy", level: 80 },
+      { name: "Financial Modeling", level: 60 },
+    ],
+    profileVector: {
+      interests: ["Data & Analytics", "AI & Machine Learning", "Business Strategy"],
+      skills: ["SQL & Data Modeling", "Mathematics & Statistics", "Python", "Communication & Strategy"],
+      subjects: ["Mathematics", "Computer Science", "Economics & Finance"],
+      workStyles: ["Deep Focus & Research", "Fast-Paced Strategy"],
+      goals: ["Research & Discovery", "High Social Impact", "High Earning Potential"],
+    },
+    roadmap: {
+      foundations: [
+        {
+          id: "ds-f1",
+          title: "Statistical Inference & Hypothesis Testing",
+          description: "Understand p-values, confidence intervals, Bayesian thinking, and power analysis.",
+          duration: "3 weeks",
+          resource: "StatQuest / OpenIntro Statistics",
+        },
+        {
+          id: "ds-f2",
+          title: "Advanced SQL & Relational Modeling",
+          description: "Master window functions, CTEs, and query optimization.",
+          duration: "2 weeks",
+          resource: "Mode SQL Tutorial",
+        },
+      ],
+      practice: [
+        {
+          id: "ds-p1",
+          title: "Experimentation & Causal Inference",
+          description: "Simulate A/B tests, detect novelty effects, and analyze uplift.",
+          duration: "3 weeks",
+          resource: "Trustworthy Online Controlled Experiments",
+        },
+      ],
+      projects: [
+        {
+          id: "ds-pr1",
+          title: "Public Transit or Climate Demand Forecast",
+          description: "Publish an interactive notebook with clear charts and executive memo.",
+          duration: "3 weeks",
+          resource: "Kaggle Datasets",
+        },
+      ],
+      certifications: [
+        {
+          id: "ds-c1",
+          title: "Data Science Capstone & Internship Applications",
+          description: "Package 3 reproducible case studies and apply to summer analytics roles.",
+          duration: "3 weeks",
+          resource: "Portfolio Review",
+        },
+      ],
+    },
+  },
+  {
+    id: "full-stack-engineer",
+    title: "Full-Stack Software Engineer",
+    category: "Software",
+    tagline: "Architect resilient web applications from database schema to polished interface.",
+    salaryRange: "$105,000 – $180,000",
+    growthOutlook: "+17% (2024–2034)",
+    overview:
+      "Full-Stack Software Engineers build end-to-end digital products. They design clean APIs, manage state and databases, craft accessible user interfaces, and maintain automated testing and deployment.",
+    dailyTasks: [
+      "Build responsive frontend components with React and Next.js",
+      "Design REST/GraphQL endpoints, authentication, and database schemas",
+      "Write unit and integration tests and review teammate pull requests",
+      "Profile performance bottlenecks and improve core web vitals",
+    ],
+    educationPathway: [
+      "B.S. in Computer Science, Software Engineering, or equivalent project experience",
+      "Mastery of TypeScript/JavaScript, relational databases, and Git workflows",
+      "2–3 deployed web applications with clean architecture and documentation",
+    ],
+    requiredSkills: [
+      { name: "JavaScript / TypeScript", level: 92 },
+      { name: "System Architecture", level: 82 },
+      { name: "SQL & Data Modeling", level: 76 },
+      { name: "UI/UX & Figma", level: 70 },
+      { name: "Communication & Strategy", level: 72 },
+    ],
+    profileVector: {
+      interests: ["Software Systems", "Visual & Product Design", "AI & Machine Learning"],
+      skills: ["JavaScript / TypeScript", "System Architecture", "SQL & Data Modeling", "UI/UX & Figma"],
+      subjects: ["Computer Science", "Engineering"],
+      workStyles: ["Collaborative Product Teams", "Deep Focus & Research"],
+      goals: ["Technical Mastery", "Creative Expression", "High Earning Potential"],
+    },
+    roadmap: {
+      foundations: [
+        {
+          id: "fs-f1",
+          title: "Modern JavaScript, TypeScript & DOM Fundamentals",
+          description: "Master async/await, closures, types, and browser APIs.",
+          duration: "3 weeks",
+          resource: "MDN & TypeScript Handbook",
+        },
+        {
+          id: "fs-f2",
+          title: "Git, CLI & Relational Databases",
+          description: "Learn branching workflows, PostgreSQL schemas, and indexing.",
+          duration: "2 weeks",
+          resource: "Pro Git & Postgres Docs",
+        },
+      ],
+      practice: [
+        {
+          id: "fs-p1",
+          title: "Next.js App Router & API Design",
+          description: "Build server-rendered routes, API handlers, and accessible UI states.",
+          duration: "4 weeks",
+          resource: "Next.js Official Learn",
+        },
+      ],
+      projects: [
+        {
+          id: "fs-pr1",
+          title: "Collaborative SaaS Workspace",
+          description: "Deploy a full-stack app with auth, persistence, and automated tests.",
+          duration: "4 weeks",
+          resource: "Vercel + GitHub",
+        },
+      ],
+      certifications: [
+        {
+          id: "fs-c1",
+          title: "Open Source Contributions & SWE Internships",
+          description: "Ship PRs to active repositories and practice system design interviews.",
+          duration: "4 weeks",
+          resource: "Good First Issues",
+        },
+      ],
+    },
+  },
+  {
+    id: "cloud-platform-architect",
+    title: "Cloud & Platform Engineer",
+    category: "Software",
+    tagline: "Design reliable infrastructure, CI/CD automation, and scalable distributed systems.",
+    salaryRange: "$120,000 – $195,000",
+    growthOutlook: "+19% (2024–2034)",
+    overview:
+      "Cloud & Platform Engineers ensure software runs securely, reliably, and cost-effectively at scale. They build container orchestration, infrastructure-as-code, observability, and zero-downtime deployment pipelines.",
+    dailyTasks: [
+      "Automate cloud infrastructure using Terraform and container orchestration",
+      "Monitor system latency, error budgets, and distributed traces",
+      "Harden IAM permissions, secrets management, and network boundaries",
+      "Partner with product teams to streamline CI/CD release velocity",
+    ],
+    educationPathway: [
+      "B.S. in Computer Science, Information Systems, or Network Engineering",
+      "Linux, networking, Docker/Kubernetes, and cloud provider fundamentals",
+      "Infrastructure-as-code portfolio demonstrating reproducible environments",
+    ],
+    requiredSkills: [
+      { name: "System Architecture", level: 94 },
+      { name: "Python", level: 78 },
+      { name: "SQL & Data Modeling", level: 72 },
+      { name: "JavaScript / TypeScript", level: 65 },
+      { name: "Communication & Strategy", level: 75 },
+    ],
+    profileVector: {
+      interests: ["Software Systems", "Data & Analytics"],
+      skills: ["System Architecture", "Python", "SQL & Data Modeling"],
+      subjects: ["Computer Science", "Engineering", "Mathematics"],
+      workStyles: ["Deep Focus & Research", "Collaborative Product Teams"],
+      goals: ["Technical Mastery", "High Earning Potential"],
+    },
+    roadmap: {
+      foundations: [
+        {
+          id: "cp-f1",
+          title: "Linux Internals & Networking Essentials",
+          description: "Understand DNS, TCP/IP, TLS, processes, and shell scripting.",
+          duration: "3 weeks",
+          resource: "Linux Journey",
+        },
+      ],
+      practice: [
+        {
+          id: "cp-p1",
+          title: "Containers, Docker & Infrastructure as Code",
+          description: "Containerize multi-service apps and provision cloud resources with Terraform.",
+          duration: "4 weeks",
+          resource: "Docker & HashiCorp Learn",
+        },
+      ],
+      projects: [
+        {
+          id: "cp-pr1",
+          title: "Zero-Downtime CI/CD Observability Stack",
+          description: "Deploy an automated pipeline with health checks, logs, and alerts.",
+          duration: "3 weeks",
+          resource: "GitHub Actions",
+        },
+      ],
+      certifications: [
+        {
+          id: "cp-c1",
+          title: "AWS Solutions Architect / GCP Associate",
+          description: "Earn a foundational cloud certification and target platform internships.",
+          duration: "4 weeks",
+          resource: "AWS / GCP Certification",
+        },
+      ],
+    },
+  },
+  {
+    id: "robotics-systems-engineer",
+    title: "Autonomous Robotics Engineer",
+    category: "Robotics",
+    tagline: "Combine perception, motion planning, and embedded hardware to bring machines to life.",
+    salaryRange: "$115,000 – $190,000",
+    growthOutlook: "+15% (2024–2034)",
+    overview:
+      "Autonomous Robotics Engineers build intelligent physical systems—from warehouse robots to surgical assistants and drones. They integrate sensor fusion, SLAM, control theory, and real-time C++/Python software.",
+    dailyTasks: [
+      "Develop perception and localization algorithms using LiDAR and camera feeds",
+      "Simulate kinematics and path planning in ROS 2 and physics engines",
+      "Debug real-time embedded firmware and hardware-in-the-loop tests",
+      "Collaborate with mechanical and electrical engineers on system integration",
+    ],
+    educationPathway: [
+      "B.S. or M.S. in Robotics, Mechanical, Electrical, or Computer Engineering",
+      "Fluency in C++, Python, ROS 2, and linear control systems",
+      "Competition or lab robotics projects with physical or simulated demos",
+    ],
+    requiredSkills: [
+      { name: "CAD & Embedded Systems", level: 92 },
+      { name: "Python", level: 84 },
+      { name: "Mathematics & Statistics", level: 86 },
+      { name: "System Architecture", level: 80 },
+      { name: "Communication & Strategy", level: 68 },
+    ],
+    profileVector: {
+      interests: ["Robotics & Hardware", "AI & Machine Learning", "Software Systems"],
+      skills: ["CAD & Embedded Systems", "Python", "Mathematics & Statistics", "System Architecture"],
+      subjects: ["Engineering", "Physics", "Computer Science", "Mathematics"],
+      workStyles: ["Hands-On Hardware & Lab", "Deep Focus & Research"],
+      goals: ["Technical Mastery", "Research & Discovery", "High Social Impact"],
+    },
+    roadmap: {
+      foundations: [
+        {
+          id: "rob-f1",
+          title: "Kinematics, Control Theory & C++",
+          description: "Master PID control, coordinate frames, and real-time C++ fundamentals.",
+          duration: "4 weeks",
+          resource: "Modern Robotics (Northwestern)",
+        },
+      ],
+      practice: [
+        {
+          id: "rob-p1",
+          title: "ROS 2 & Gazebo Simulation",
+          description: "Build publisher/subscriber nodes, URDF models, and navigation stacks.",
+          duration: "4 weeks",
+          resource: "ROS 2 Documentation",
+        },
+      ],
+      projects: [
+        {
+          id: "rob-pr1",
+          title: "Autonomous Obstacle-Avoiding Rover",
+          description: "Implement SLAM and path planning on a physical or simulated mobile robot.",
+          duration: "4 weeks",
+          resource: "University Lab / Arduino + Jetson",
+        },
+      ],
+      certifications: [
+        {
+          id: "rob-c1",
+          title: "Robotics Research Lab or Hardware Internship",
+          description: "Document telemetry benchmarks and apply to robotics engineering teams.",
+          duration: "4 weeks",
+          resource: "IEEE Robotics Community",
+        },
+      ],
+    },
+  },
+  {
+    id: "mechatronics-engineer",
+    title: "Mechatronics & Controls Engineer",
+    category: "Robotics",
+    tagline: "Bridge mechanical design, electronics, and embedded control for precision hardware.",
+    salaryRange: "$95,000 – $155,000",
+    growthOutlook: "+11% (2024–2034)",
+    overview:
+      "Mechatronics Engineers design electro-mechanical products such as medical devices, clean-energy actuators, and automated manufacturing cells. They unite CAD modeling, PCB basics, and closed-loop firmware.",
+    dailyTasks: [
+      "Model precision mechanical assemblies in CAD and run tolerance analyses",
+      "Select motors, sensors, and microcontrollers for actuator subsystems",
+      "Write embedded C firmware and tune closed-loop control responses",
+      "Prototype and test hardware assemblies on the lab bench",
+    ],
+    educationPathway: [
+      "B.S. in Mechatronics, Mechanical, or Electrical Engineering",
+      "CAD proficiency, circuit prototyping, and microcontroller programming",
+      "Documented hardware build logs with test data",
+    ],
+    requiredSkills: [
+      { name: "CAD & Embedded Systems", level: 95 },
+      { name: "Mathematics & Statistics", level: 80 },
+      { name: "System Architecture", level: 74 },
+      { name: "Python", level: 65 },
+      { name: "Communication & Strategy", level: 70 },
+    ],
+    profileVector: {
+      interests: ["Robotics & Hardware", "Visual & Product Design"],
+      skills: ["CAD & Embedded Systems", "Mathematics & Statistics", "System Architecture"],
+      subjects: ["Engineering", "Physics", "Mathematics"],
+      workStyles: ["Hands-On Hardware & Lab", "Collaborative Product Teams"],
+      goals: ["Technical Mastery", "Creative Expression"],
+    },
+    roadmap: {
+      foundations: [
+        {
+          id: "mech-f1",
+          title: "Parametric CAD & Statics",
+          description: "Design multi-part assemblies and understand load/stress fundamentals.",
+          duration: "3 weeks",
+          resource: "Onshape / FreeCAD Tutorials",
+        },
+      ],
+      practice: [
+        {
+          id: "mech-p1",
+          title: "Embedded C, PWM & Sensor Interfacing",
+          description: "Read encoders and IMUs and drive brushless or stepper motors.",
+          duration: "4 weeks",
+          resource: "STM32 / Arduino Lab",
+        },
+      ],
+      projects: [
+        {
+          id: "mech-pr1",
+          title: "2-Axis Stabilized Gimbal",
+          description: "3D print mechanical brackets, wire IMU feedback, and tune PID control.",
+          duration: "4 weeks",
+          resource: "Hackaday Build Log",
+        },
+      ],
+      certifications: [
+        {
+          id: "mech-c1",
+          title: "Certified SolidWorks Associate & Hardware Co-op",
+          description: "Validate CAD proficiency and apply to hardware prototyping teams.",
+          duration: "3 weeks",
+          resource: "CSWA Prep",
+        },
+      ],
+    },
+  },
+  {
+    id: "product-ux-designer",
+    title: "Product & UX Designer",
+    category: "Design",
+    tagline: "Shape intuitive, human-centered digital products through research, typography, and systems.",
+    salaryRange: "$95,000 – $165,000",
+    growthOutlook: "+16% (2024–2034)",
+    overview:
+      "Product & UX Designers translate complex user problems into clear, dignified interfaces. They conduct user interviews, map information architecture, prototype interactions in Figma, and partner closely with engineers.",
+    dailyTasks: [
+      "Conduct user discovery interviews and usability testing sessions",
+      "Create user flows, wireframes, and high-fidelity Figma prototypes",
+      "Maintain accessible color contrast, typography scales, and design tokens",
+      "Collaborate with engineers during implementation and QA reviews",
+    ],
+    educationPathway: [
+      "B.A./B.S. in Interaction Design, HCI, Psychology, or strong self-taught portfolio",
+      "Fluency in Figma, prototyping, accessibility (WCAG), and UX research",
+      "3–4 case studies showing problem framing, iteration, and measurable outcomes",
+    ],
+    requiredSkills: [
+      { name: "UI/UX & Figma", level: 95 },
+      { name: "Communication & Strategy", level: 86 },
+      { name: "JavaScript / TypeScript", level: 58 },
+      { name: "System Architecture", level: 65 },
+      { name: "Mathematics & Statistics", level: 50 },
+    ],
+    profileVector: {
+      interests: ["Visual & Product Design", "Business Strategy", "Software Systems"],
+      skills: ["UI/UX & Figma", "Communication & Strategy", "JavaScript / TypeScript"],
+      subjects: ["Design & Visual Arts", "Psychology & Cognitive Science", "Computer Science"],
+      workStyles: ["Creative Studio", "Collaborative Product Teams"],
+      goals: ["Creative Expression", "High Social Impact", "Leadership & Ownership"],
+    },
+    roadmap: {
+      foundations: [
+        {
+          id: "ux-f1",
+          title: "Typography, Grid Systems & Color Hierarchy",
+          description: "Master editorial spacing, visual rhythm, and WCAG contrast standards.",
+          duration: "2 weeks",
+          resource: "Refactoring UI & Practical Typography",
+        },
+      ],
+      practice: [
+        {
+          id: "ux-p1",
+          title: "Figma Auto-Layout, Variables & Prototyping",
+          description: "Build reusable component libraries and interactive user flows.",
+          duration: "3 weeks",
+          resource: "Figma Learn",
+        },
+        {
+          id: "ux-p2",
+          title: "User Research & Usability Testing",
+          description: "Run structured 5-user tests and synthesize findings into actionable fixes.",
+          duration: "2 weeks",
+          resource: "Nielsen Norman Group Articles",
+        },
+      ],
+      projects: [
+        {
+          id: "ux-pr1",
+          title: "End-to-End Mobile & Web Case Study",
+          description: "Redesign a real workflow from research synthesis to interactive prototype.",
+          duration: "4 weeks",
+          resource: "Portfolio Case Study",
+        },
+      ],
+      certifications: [
+        {
+          id: "ux-c1",
+          title: "Design Critique & Product Design Internships",
+          description: "Present your case studies to peers and apply to product design cohorts.",
+          duration: "3 weeks",
+          resource: "ADPList Mentorship",
+        },
+      ],
+    },
+  },
+  {
+    id: "design-systems-architect",
+    title: "Design Systems & Interaction Lead",
+    category: "Design",
+    tagline: "Unite visual craft and frontend engineering into scalable, accessible component libraries.",
+    salaryRange: "$115,000 – $185,000",
+    growthOutlook: "+14% (2024–2034)",
+    overview:
+      "Design Systems & Interaction Leads sit at the intersection of design and engineering. They architect multi-brand token systems, accessible UI primitives, motion guidelines, and documentation used by dozens of product teams.",
+    dailyTasks: [
+      "Define semantic design tokens for color, spacing, and typography",
+      "Build accessible React primitives with keyboard and screen-reader support",
+      "Author motion choreography guidelines and interactive documentation",
+      "Run design-engineering office hours to support adoption across teams",
+    ],
+    educationPathway: [
+      "Background in Design, HCI, or Frontend Engineering",
+      "Deep fluency in both Figma variables and modern CSS/React",
+      "Published component library or design system case study",
+    ],
+    requiredSkills: [
+      { name: "UI/UX & Figma", level: 92 },
+      { name: "JavaScript / TypeScript", level: 85 },
+      { name: "System Architecture", level: 78 },
+      { name: "Communication & Strategy", level: 82 },
+      { name: "Python", level: 40 },
+    ],
+    profileVector: {
+      interests: ["Visual & Product Design", "Software Systems"],
+      skills: ["UI/UX & Figma", "JavaScript / TypeScript", "System Architecture", "Communication & Strategy"],
+      subjects: ["Design & Visual Arts", "Computer Science", "Psychology & Cognitive Science"],
+      workStyles: ["Creative Studio", "Collaborative Product Teams"],
+      goals: ["Creative Expression", "Technical Mastery", "Leadership & Ownership"],
+    },
+    roadmap: {
+      foundations: [
+        {
+          id: "dsa-f1",
+          title: "Design Token Architecture & Semantic Naming",
+          description: "Structure primitive, semantic, and component tokens across Figma and CSS.",
+          duration: "2 weeks",
+          resource: "Design Tokens Community Group",
+        },
+      ],
+      practice: [
+        {
+          id: "dsa-p1",
+          title: "Accessible React Primitives & Motion",
+          description: "Implement ARIA patterns, focus trapping, and spring animations.",
+          duration: "4 weeks",
+          resource: "Radix UI & Motion Docs",
+        },
+      ],
+      projects: [
+        {
+          id: "dsa-pr1",
+          title: "Open-Source Editorial UI Kit",
+          description: "Publish a documented Figma + React component library on npm/GitHub.",
+          duration: "4 weeks",
+          resource: "Storybook + GitHub",
+        },
+      ],
+      certifications: [
+        {
+          id: "dsa-c1",
+          title: "IAAP Web Accessibility Specialist Prep",
+          description: "Certify accessibility mastery and apply to design engineering roles.",
+          duration: "3 weeks",
+          resource: "W3C WAI-ARIA",
+        },
+      ],
+    },
+  },
+  {
+    id: "health-informatics-specialist",
+    title: "Clinical Health Informatics Analyst",
+    category: "Healthcare",
+    tagline: "Improve patient outcomes by connecting clinical workflows with clean health data systems.",
+    salaryRange: "$85,000 – $140,000",
+    growthOutlook: "+22% (2024–2034)",
+    overview:
+      "Clinical Health Informatics Analysts bridge medicine and technology. They standardize electronic health record (EHR) data, build clinical decision-support dashboards, and ensure patient privacy and interoperability.",
+    dailyTasks: [
+      "Analyze clinical workflow bottlenecks and EHR data quality",
+      "Build population-health dashboards using SQL and Python",
+      "Ensure HL7/FHIR interoperability standards and HIPAA compliance",
+      "Train clinicians and hospital staff on new digital tools",
+    ],
+    educationPathway: [
+      "B.S. in Health Informatics, Biology, Public Health, or Computer Science",
+      "Knowledge of SQL, healthcare data standards (FHIR/HL7), and biostatistics",
+      "Clinical data or public health analytics project portfolio",
+    ],
+    requiredSkills: [
+      { name: "Biology & Clinical Research", level: 88 },
+      { name: "SQL & Data Modeling", level: 84 },
+      { name: "Communication & Strategy", level: 82 },
+      { name: "Mathematics & Statistics", level: 76 },
+      { name: "Python", level: 70 },
+    ],
+    profileVector: {
+      interests: ["Healthcare & Biotech", "Data & Analytics", "Business Strategy"],
+      skills: ["Biology & Clinical Research", "SQL & Data Modeling", "Communication & Strategy", "Mathematics & Statistics"],
+      subjects: ["Biology & Chemistry", "Computer Science", "Psychology & Cognitive Science"],
+      workStyles: ["Collaborative Product Teams", "Deep Focus & Research"],
+      goals: ["High Social Impact", "Research & Discovery"],
+    },
+    roadmap: {
+      foundations: [
+        {
+          id: "hi-f1",
+          title: "Healthcare Systems & FHIR Data Standards",
+          description: "Understand EHR workflows, ICD-10 coding, and HL7 FHIR resources.",
+          duration: "3 weeks",
+          resource: "HL7 FHIR Foundation",
+        },
+      ],
+      practice: [
+        {
+          id: "hi-p1",
+          title: "Clinical SQL & Biostatistics",
+          description: "Query patient cohort datasets and compute readmission risk metrics.",
+          duration: "3 weeks",
+          resource: "MIMIC-IV Open Dataset",
+        },
+      ],
+      projects: [
+        {
+          id: "hi-pr1",
+          title: "Hospital Triage & Wait-Time Dashboard",
+          description: "Build an interactive analytics report with clear clinical recommendations.",
+          duration: "3 weeks",
+          resource: "Public Health Datasets",
+        },
+      ],
+      certifications: [
+        {
+          id: "hi-c1",
+          title: "CAHIMS / Health Informatics Internship",
+          description: "Prepare for health IT certification and hospital analytics internships.",
+          duration: "4 weeks",
+          resource: "HIMSS",
+        },
+      ],
+    },
+  },
+  {
+    id: "biomedical-ai-researcher",
+    title: "Biomedical & Genomics Analyst",
+    category: "Healthcare",
+    tagline: "Apply computational modeling and machine learning to accelerate medical discovery.",
+    salaryRange: "$100,000 – $170,000",
+    growthOutlook: "+20% (2024–2034)",
+    overview:
+      "Biomedical & Genomics Analysts use Python, statistics, and machine learning to interpret genomic sequences, medical imaging, and clinical trial data—helping researchers discover safer, targeted therapies.",
+    dailyTasks: [
+      "Process RNA-seq, protein, or biomedical imaging datasets in Python",
+      "Run statistical significance tests and reproducible bioinformatics pipelines",
+      "Collaborate with wet-lab scientists to validate computational hypotheses",
+      "Document methods for peer-reviewed publications and regulatory reviews",
+    ],
+    educationPathway: [
+      "B.S. or M.S. in Bioinformatics, Biomedical Engineering, or Computational Biology",
+      "Strong foundation in molecular biology, statistics, and Python",
+      "Research assistantship or open bioinformatics benchmark project",
+    ],
+    requiredSkills: [
+      { name: "Biology & Clinical Research", level: 92 },
+      { name: "Python", level: 84 },
+      { name: "Mathematics & Statistics", level: 86 },
+      { name: "SQL & Data Modeling", level: 68 },
+      { name: "Communication & Strategy", level: 74 },
+    ],
+    profileVector: {
+      interests: ["Healthcare & Biotech", "AI & Machine Learning", "Data & Analytics"],
+      skills: ["Biology & Clinical Research", "Python", "Mathematics & Statistics"],
+      subjects: ["Biology & Chemistry", "Mathematics", "Computer Science"],
+      workStyles: ["Deep Focus & Research", "Hands-On Hardware & Lab"],
+      goals: ["Research & Discovery", "High Social Impact", "Technical Mastery"],
+    },
+    roadmap: {
+      foundations: [
+        {
+          id: "bio-f1",
+          title: "Molecular Biology & Genetics Primer",
+          description: "Master DNA/RNA transcription, gene expression, and experimental design.",
+          duration: "3 weeks",
+          resource: "MIT OpenCourseWare Biology",
+        },
+      ],
+      practice: [
+        {
+          id: "bio-p1",
+          title: "Bioinformatics with Python & Biopython",
+          description: "Analyze sequence alignments and differential gene expression.",
+          duration: "4 weeks",
+          resource: "Rosalind Bioinformatics",
+        },
+      ],
+      projects: [
+        {
+          id: "bio-pr1",
+          title: "Medical Imaging Classifier",
+          description: "Train and evaluate a lightweight diagnostic model on open radiology data.",
+          duration: "4 weeks",
+          resource: "NIH Open Datasets",
+        },
+      ],
+      certifications: [
+        {
+          id: "bio-c1",
+          title: "Undergraduate Research Symposium / Biotech Co-op",
+          description: "Present findings and apply to computational biology labs.",
+          duration: "4 weeks",
+          resource: "ISCB Student Council",
+        },
+      ],
+    },
+  },
+  {
+    id: "product-strategy-manager",
+    title: "Technical Product Manager",
+    category: "Business",
+    tagline: "Align customer insight, engineering execution, and business strategy to ship products that matter.",
+    salaryRange: "$115,000 – $190,000",
+    growthOutlook: "+14% (2024–2034)",
+    overview:
+      "Technical Product Managers define what gets built and why. They synthesize user research, market dynamics, and technical constraints into crisp product specs, roadmaps, and measurable launch goals.",
+    dailyTasks: [
+      "Interview customers and analyze funnel metrics to pinpoint high-value problems",
+      "Write clear product requirement docs (PRDs) and prioritize sprint backlogs",
+      "Partner with engineering and design leads to scope trade-offs",
+      "Define success metrics, run launch experiments, and brief leadership",
+    ],
+    educationPathway: [
+      "B.S./B.A. in Business, Computer Science, Economics, or Engineering",
+      "Demonstrated ability to ship cross-functional projects or student ventures",
+      "Strong analytical SQL/metrics skills and structured communication",
+    ],
+    requiredSkills: [
+      { name: "Communication & Strategy", level: 95 },
+      { name: "SQL & Data Modeling", level: 74 },
+      { name: "UI/UX & Figma", level: 76 },
+      { name: "System Architecture", level: 70 },
+      { name: "Financial Modeling", level: 75 },
+    ],
+    profileVector: {
+      interests: ["Business Strategy", "Visual & Product Design", "Software Systems"],
+      skills: ["Communication & Strategy", "SQL & Data Modeling", "UI/UX & Figma", "Financial Modeling"],
+      subjects: ["Economics & Finance", "Psychology & Cognitive Science", "Computer Science"],
+      workStyles: ["Fast-Paced Strategy", "Collaborative Product Teams"],
+      goals: ["Leadership & Ownership", "High Social Impact", "High Earning Potential"],
+    },
+    roadmap: {
+      foundations: [
+        {
+          id: "pm-f1",
+          title: "Product Sense & User Discovery",
+          description: "Learn jobs-to-be-done interviews, problem framing, and opportunity trees.",
+          duration: "2 weeks",
+          resource: "Continuous Discovery Habits",
+        },
+      ],
+      practice: [
+        {
+          id: "pm-p1",
+          title: "Product Analytics, SQL & Prioritization",
+          description: "Define north-star metrics, retention cohorts, and RICE scoring.",
+          duration: "3 weeks",
+          resource: "Reforge / Amplitude Academy",
+        },
+      ],
+      projects: [
+        {
+          id: "pm-pr1",
+          title: "0-to-1 Product Spec & Launch Prototype",
+          description: "Write a complete PRD, wireframes, and go-to-market plan for a real problem.",
+          duration: "3 weeks",
+          resource: "Notion + Figma",
+        },
+      ],
+      certifications: [
+        {
+          id: "pm-c1",
+          title: "Associate Product Manager (APM) Prep",
+          description: "Practice product design and analytical case interviews for APM roles.",
+          duration: "4 weeks",
+          resource: "APM Interview Guide",
+        },
+      ],
+    },
+  },
+  {
+    id: "quantitative-financial-analyst",
+    title: "Quantitative & FinTech Analyst",
+    category: "Finance",
+    tagline: "Model market risk, pricing, and algorithmic strategies with statistical rigor.",
+    salaryRange: "$115,000 – $200,000",
+    growthOutlook: "+16% (2024–2034)",
+    overview:
+      "Quantitative & FinTech Analysts apply stochastic math, Python, and financial theory to price assets, manage portfolio risk, and build modern payment or credit-scoring systems.",
+    dailyTasks: [
+      "Build risk, valuation, and time-series forecasting models in Python",
+      "Backtest portfolio allocations and stress-test tail-risk scenarios",
+      "Clean high-frequency market or transaction datasets in SQL",
+      "Present quantitative findings to portfolio managers and risk committees",
+    ],
+    educationPathway: [
+      "B.S. or M.S. in Finance, Mathematics, Statistics, Economics, or Computer Science",
+      "Fluency in Python, probability theory, and financial modeling",
+      "Backtested quantitative research notebook or FinTech analytics project",
+    ],
+    requiredSkills: [
+      { name: "Financial Modeling", level: 94 },
+      { name: "Mathematics & Statistics", level: 92 },
+      { name: "Python", level: 84 },
+      { name: "SQL & Data Modeling", level: 78 },
+      { name: "Communication & Strategy", level: 74 },
+    ],
+    profileVector: {
+      interests: ["Quantitative Finance", "Data & Analytics", "Business Strategy"],
+      skills: ["Financial Modeling", "Mathematics & Statistics", "Python", "SQL & Data Modeling"],
+      subjects: ["Economics & Finance", "Mathematics", "Computer Science"],
+      workStyles: ["Deep Focus & Research", "Fast-Paced Strategy"],
+      goals: ["High Earning Potential", "Technical Mastery", "Research & Discovery"],
+    },
+    roadmap: {
+      foundations: [
+        {
+          id: "qf-f1",
+          title: "Corporate Finance, Derivatives & Time Series",
+          description: "Master discounted cash flow, options pricing, and volatility modeling.",
+          duration: "3 weeks",
+          resource: "MIT Finance Theory OCW",
+        },
+      ],
+      practice: [
+        {
+          id: "qf-p1",
+          title: "Python Quantitative Backtesting",
+          description: "Use Pandas and NumPy to simulate portfolio Sharpe ratios and drawdowns.",
+          duration: "4 weeks",
+          resource: "Python for Finance",
+        },
+      ],
+      projects: [
+        {
+          id: "qf-pr1",
+          title: "Credit Risk or Portfolio Optimizer",
+          description: "Build an interactive risk dashboard with Monte Carlo simulations.",
+          duration: "3 weeks",
+          resource: "Yahoo Finance / FRED API",
+        },
+      ],
+      certifications: [
+        {
+          id: "qf-c1",
+          title: "CFA Level I Prep & Quant Internships",
+          description: "Solidify ethics and valuation fundamentals for FinTech and quant roles.",
+          duration: "4 weeks",
+          resource: "CFA Institute",
+        },
+      ],
+    },
+  },
+];
+
+export const DEFAULT_INTERNSHIPS = [
+  {
+    id: "int-1",
+    title: "Machine Learning Engineering Intern",
+    company: "Verdant AI Labs",
+    location: "Remote / San Francisco",
+    type: "Summer Internship",
+    category: "AI & Data",
+    stipend: "$48/hr",
+    deadline: "2027-02-15",
+    description: "Work on LLM evaluation harnesses, dataset curation, and low-latency inference pipelines.",
+  },
+  {
+    id: "int-2",
+    title: "Full-Stack Product Engineering Intern",
+    company: "Northstar Civic Tech",
+    location: "Hybrid / New York",
+    type: "Summer Internship",
+    category: "Software",
+    stipend: "$42/hr",
+    deadline: "2027-02-28",
+    description: "Build accessible Next.js and PostgreSQL features serving public-sector workflows.",
+  },
+  {
+    id: "int-3",
+    title: "Autonomous Systems & ROS 2 Intern",
+    company: "Fieldwork Robotics",
+    location: "Boston, MA",
+    type: "Co-op (6 Months)",
+    category: "Robotics",
+    stipend: "$44/hr",
+    deadline: "2027-03-10",
+    description: "Develop sensor fusion and path-planning modules for agricultural field robots.",
+  },
+  {
+    id: "int-4",
+    title: "Product Design & Systems Intern",
+    company: "Atelier Digital",
+    location: "Remote",
+    type: "Summer Internship",
+    category: "Design",
+    stipend: "$38/hr",
+    deadline: "2027-02-20",
+    description: "Partner with senior designers on Figma component libraries and usability studies.",
+  },
+  {
+    id: "int-5",
+    title: "Clinical Data & Informatics Intern",
+    company: "Mercy Health Innovation",
+    location: "Chicago, IL",
+    type: "Summer Internship",
+    category: "Healthcare",
+    stipend: "$36/hr",
+    deadline: "2027-03-01",
+    description: "Build FHIR-compliant analytics dashboards to improve emergency triage wait times.",
+  },
+  {
+    id: "int-6",
+    title: "Associate Product Manager Intern",
+    company: "Canopy Commerce",
+    location: "Remote / Seattle",
+    type: "Summer Internship",
+    category: "Business",
+    stipend: "$40/hr",
+    deadline: "2027-02-10",
+    description: "Own a customer onboarding experiment from user interviews through launch metrics.",
+  },
+  {
+    id: "int-7",
+    title: "Quantitative Research Summer Analyst",
+    company: "Meridian Capital Analytics",
+    location: "New York, NY",
+    type: "Summer Internship",
+    category: "Finance",
+    stipend: "$52/hr",
+    deadline: "2027-01-31",
+    description: "Develop Python backtesting pipelines and risk factor models with senior quants.",
+  },
+];
+
+export const DEFAULT_SCHOLARSHIPS = [
+  {
+    id: "sch-1",
+    title: "Future Builders STEM Fellowship",
+    provider: "Horizon Education Foundation",
+    amount: "$10,000",
+    eligibility: "Undergraduate & Graduate STEM students",
+    category: "AI & Data",
+    deadline: "2027-03-15",
+    description: "Supports students building applied AI, data science, or open-source software projects.",
+  },
+  {
+    id: "sch-2",
+    title: "Human-Centered Design & Craft Grant",
+    provider: "Civic Design Collective",
+    amount: "$5,000",
+    eligibility: "Design, HCI, and Architecture students",
+    category: "Design",
+    deadline: "2027-04-01",
+    description: "Awards tuition support and mentorship to emerging designers focused on accessibility.",
+  },
+  {
+    id: "sch-3",
+    title: "Autonomous Hardware & Robotics Award",
+    provider: "National Mechatronics Society",
+    amount: "$7,500",
+    eligibility: "Engineering students in robotics labs",
+    category: "Robotics",
+    deadline: "2027-03-20",
+    description: "Funds lab materials and tuition for students advancing clean-tech and medical robotics.",
+  },
+  {
+    id: "sch-4",
+    title: "Global Health Informatics Scholarship",
+    provider: "BioBridge Foundation",
+    amount: "$8,000",
+    eligibility: "Healthcare, Biotech & Informatics majors",
+    category: "Healthcare",
+    deadline: "2027-04-10",
+    description: "Supports students using data science and clinical research to improve patient care.",
+  },
+  {
+    id: "sch-5",
+    title: "Equitable FinTech & Economics Fellowship",
+    provider: "Open Markets Institute",
+    amount: "$6,000",
+    eligibility: "Finance, Economics & Business students",
+    category: "Finance",
+    deadline: "2027-03-25",
+    description: "For students researching transparent credit modeling and financial inclusion.",
+  },
+];
+
+export const ASSESSMENT_QUESTIONS = [
+  {
+    id: "interests",
+    factor: "Interests",
+    weight: "35%",
+    title: "Which domains spark your curiosity most?",
+    subtitle: "Select up to 3 areas you naturally gravitate toward when reading or building.",
+    type: "multi",
+    maxSelect: 3,
+    options: INTEREST_OPTIONS,
+  },
+  {
+    id: "skills",
+    factor: "Skills",
+    weight: "25%",
+    title: "Which skills do you already feel confident using?",
+    subtitle: "Select all that apply — we will also measure your skill gaps on each career page.",
+    type: "multi",
+    maxSelect: 5,
+    options: SKILL_OPTIONS,
+  },
+  {
+    id: "subjects",
+    factor: "Subjects",
+    weight: "20%",
+    title: "Which academic subjects do you enjoy most?",
+    subtitle: "Pick up to 3 subjects where you feel energized solving problems.",
+    type: "multi",
+    maxSelect: 3,
+    options: SUBJECT_OPTIONS,
+  },
+  {
+    id: "workStyle",
+    factor: "Work Preferences",
+    weight: "10%",
+    title: "How do you do your best work?",
+    subtitle: "Choose the environment where you thrive day-to-day.",
+    type: "single",
+    options: WORK_STYLE_OPTIONS,
+  },
+  {
+    id: "goals",
+    factor: "Career Goals",
+    weight: "10%",
+    title: "What matters most in your 3-year career horizon?",
+    subtitle: "Pick up to 2 primary outcomes you want to optimize for.",
+    type: "multi",
+    maxSelect: 2,
+    options: GOAL_OPTIONS,
+  },
+];

@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F8F6EE;
+  --fg-primary: #2E3A2F;
+  --fg-secondary: #6B7F66;
+  --surface-sand: #D9C9B2;
+  --surface-white: #FFFFFF;
+  --accent-terracotta: #C96F4F;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-forest: var(--fg-primary);
+  --color-sage: var(--fg-secondary);
+  --color-sand: var(--surface-sand);
+  --color-terracotta: var(--accent-terracotta);
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F8F6EE;
+  color: #2E3A2F;
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Soft natural elevation shadows — zero border lines */
+.tile-shadow {
+  box-shadow: 0 4px 24px rgba(46, 58, 47, 0.055);
+}
+
+.tile-shadow-hover {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tile-shadow-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(46, 58, 47, 0.095);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F6EE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D9C9B2;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6B7F66;
+}
